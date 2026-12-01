@@ -1610,7 +1610,7 @@ __ARCHIVIO__
       const col = (i) => (testuale ? ` data-col="${esc(g.colonne[i + 1] || "")}"` : "");
       // Colonne di testo a sinistra (g.sinistra, di norma solo la prima); le stringhe numeriche ("+1,34", "2.892", "<0,001", "–") vanno a destra
       const sx = g.sinistra || 1;
-      const numerico = (v) => typeof v === "number" || /^(?:[+−\-<>≤]\s?)?[\d.,]+%?$|^[–—]$/.test(String(v).trim());
+      const numerico = (v) => typeof v === "number" || /^(?:[+−\-<>≤]\s?)?[\d.,]+%?(?: \([+−\-]?[\d.,]+\))?$|^[–—]$/.test(String(v).trim());
       const riga = (r, tag) => `<tr><th scope="row">${esc(r[0])}</th>${r.slice(1).map((v, i) => `<${tag}${i + 1 >= sx && numerico(v) ? ' class="num"' : ""}${col(i)}>${cella(v)}</${tag}>`).join("")}</tr>`;
       plot.innerHTML = `<div class="table-wrap"><table class="g-tab${testuale ? " testuale" : ""}${g.compatta ? " compatta" : ""}">
         <thead>
